@@ -1,0 +1,1385 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      -->
+<title>TSRT14, Lab 2: Orientation</title>
+<meta name="generator" content="MATLAB 23.2">
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+<meta name="DC.date" content="2024-05-10">
+<meta name="DC.source" content="labreport.m">
+<style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; }
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+span.typesection { color:#A0522D }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style>
+</head>
+<body>
+<div class="content">
+<h1>TSRT14, Lab 2: Orientation</h1>
+<!--introduction-->
+<p>
+<i>This lab report describes the experiences made while working with lab 2 in TSRT14 Sensor Fusion.</i>
+</p>
+<!--/introduction-->
+<h2>Contents</h2>
+<div>
+<ul>
+<li>
+<a href="#1"><b>Group members:</b></a>
+</li>
+<li>
+<a href="#2"><i>Usage</i></a>
+</li>
+<li>
+<a href="#3">1. Connect the phone with your lab computer</a>
+</li>
+<li>
+<a href="#4">2. Get to know your data</a>
+</li>
+<li>
+<a href="#7">3. Add the EKF time update step</a>
+</li>
+<li>
+<a href="#12">4. Add the EKF accelerometer measurement update step</a>
+</li>
+<li>
+<a href="#17">5. Add accelerometer outlier rejection</a>
+</li>
+<li>
+<a href="#23">6. Add the EKF magnetometer measurement update step</a>
+</li>
+<li>
+<a href="#28">7. Add magnetometer outlier rejection</a>
+</li>
+<li>
+<a href="#34">8. Test your filter without gyroscope measurements</a>
+</li>
+<li>
+<a href="#37">9. If you are interested and have time</a>
+</li>
+<li>
+<a href="#38">APPENDIX: Main loop</a>
+</li>
+</ul>
+</div>
+<h2 id="1">
+<b>Group members:</b>
+</h2>
+<div>
+<ol>
+<li>NN1 (YYMMDD-NNNN), LiU-ID</li>
+<li>NN2 (YYMMDD-NNNN), LiU-ID</li>
+</ol>
+</div>
+<h2 id="2">
+<i>Usage</i>
+</h2>
+<p>
+<i>This file is intended to be a template for reporting the results on lab 2. Use the function names as indicated in the preparatory lab work (these are included at appropriate places), and copy filterTempate.m into ekfFilter.m before starting to make your changes (it will be included at the end of the report for reference).</i>
+</p>
+<p>
+<i>There is no need to be talkative when answering the questions, assume that the person reading the report has read the lab instructions. The purpose is to show that you have been able to observe and experience the important aspects of the lab and do not miss out on anything important.</i>
+</p>
+<p>
+<i>Use the different cells in this file to collect data for the plots you are asked for in each steps of the lab. Running the cells interactively will collect a dataset, which is then saved in <tt>DATAFILE.mat</tt>. The collection of datasets are then extracted when publishing this file, to make a report you can hand in.</i>
+</p>
+<p>
+<i>Before publishing, remove any and all text in italic (lines starting and ending with an underscore (_)) to minimize the report length. Make sure to publish to pdf.</i>
+</p>
+<pre class="codeinput">
+<span class="keyword">if</span> inpublish  <span class="comment">% Load saved data when publishing.</span>
+  load <span class="string">DATAFILE</span>
+<span class="keyword">end</span>
+</pre>
+<h2 id="3">1. Connect the phone with your lab computer</h2>
+<p>
+<b>No need to document this step.</b>
+</p>
+<h2 id="4">2. Get to know your data</h2>
+<p>
+<b>Shortly describe your observations?</b>
+</p>
+<pre class="codeinput">
+<span class="keyword">if</span> ~inpublish  <span class="comment">% Don't recollect data during publish</span>
+  <span class="comment">%[xhat2, meas2] = filterTemplate();</span>
+  <span class="comment">%save DATAFILE -append xhat2 meas2</span>
+<span class="keyword">end</span>
+</pre>
+<pre class="codeinput">
+<span class="comment">% _Put your code to visualize the data here_</span>
+
+figure(1),clf
+subplot(3,1,1)
+plot(meas2.t,meas2.acc(1,:))
+title(<span class="string">'Acc. meas2 in x-axis'</span>)
+subplot(3,1,2)
+plot(meas2.t,meas2.acc(2,:))
+title(<span class="string">'Acc. meas2 in y-axis'</span>)
+subplot(3,1,3)
+plot(meas2.t,meas2.acc(3,:))
+title(<span class="string">'Acc. meas2 in z-axis'</span>)
+
+figure(2),clf
+subplot(3,1,1)
+plot(meas2.t,meas2.gyr(1,:))
+title(<span class="string">'Gyr meas2 in x-axis'</span>)
+subplot(3,1,2)
+plot(meas2.t,meas2.gyr(2,:))
+title(<span class="string">'Gyr meas2 in y-axis'</span>)
+subplot(3,1,3)
+plot(meas2.t,meas2.gyr(3,:))
+title(<span class="string">'Gyr meas2 in z-axis'</span>)
+
+figure(3),clf
+subplot(3,1,1)
+plot(meas2.t,meas2.mag(1,:))
+title(<span class="string">'Mag. meas2 in x-axis'</span>)
+subplot(3,1,2)
+plot(meas2.t,meas2.mag(2,:))
+title(<span class="string">'Mag. meas2 in y-axis'</span>)
+subplot(3,1,3)
+plot(meas2.t,meas2.mag(3,:))
+title(<span class="string">'Mag. meas2 in z-axis'</span>)
+</pre>
+<img vspace="5" hspace="5" src="labreport_01.png" alt=""> <img vspace="5" hspace="5" src="labreport_02.png" alt=""> <img vspace="5" hspace="5" src="labreport_03.png" alt=""> <p>
+<b>Result</b>
+</p>
+<div>
+<ul>
+<li>
+<i>A histogram of the measurements for each sensor and axis.</i>
+</li>
+<li>
+<i>A plot of the signals over time. If there are trends figure out a way to deal with these.</i>
+</li>
+<li>
+<i>The determined average acceleration vector, angular velocity vector, and magnetic field, and their respective covariance matrices.</i>
+</li>
+</ul>
+</div>
+<pre class="codeinput">clc
+
+<span class="comment">% Plot estimated normal distributins for acc.</span>
+figure(4), clf
+subplot(3,1,1)
+histfit(meas2.acc(1, ~any(isnan(meas2.acc(1,:)), 1)),21)
+title(<span class="string">'x-axis acceleration'</span>)
+subplot(3,1,2)
+histfit(meas2.acc(2, ~any(isnan(meas2.acc(2,:)), 1)),21)
+title(<span class="string">'y-axis acceleration'</span>)
+subplot(3,1,3)
+histfit(meas2.acc(3, ~any(isnan(meas2.acc(3,:)), 1)),21)
+title(<span class="string">'z-axis acceleration'</span>)
+
+<span class="comment">% Plot estimated normal distributins for gyr.</span>
+figure(5), clf
+subplot(3,1,1)
+histfit(meas2.gyr(1, ~any(isnan(meas2.gyr(1,:)), 1)),21)
+title(<span class="string">'x-axis gyr'</span>)
+subplot(3,1,2)
+histfit(meas2.gyr(2, ~any(isnan(meas2.gyr(2,:)), 1)),21)
+title(<span class="string">'y-axis gyr'</span>)
+subplot(3,1,3)
+histfit(meas2.gyr(3, ~any(isnan(meas2.gyr(3,:)), 1)),21)
+title(<span class="string">'z-axis gyr'</span>)
+
+<span class="comment">% Plot estimated normal distributins for mag.</span>
+figure(6), clf
+subplot(3,1,1)
+histfit(meas2.mag(1, ~any(isnan(meas2.mag(1,:)), 1)),21)
+title(<span class="string">'x-axis mag'</span>)
+subplot(3,1,2)
+histfit(meas2.mag(2, ~any(isnan(meas2.mag(2,:)), 1)),21)
+title(<span class="string">'y-axis mag'</span>)
+subplot(3,1,3)
+histfit(meas2.mag(3, ~any(isnan(meas2.mag(3,:)), 1)),21)
+title(<span class="string">'z-axis mag'</span>)
+
+
+<span class="comment">% Calculate mean and variances off acceleration measurments</span>
+accMean = mean(meas2.acc(:, ~any(isnan(meas2.acc), 1)), 2)
+gyrMean = mean(meas2.gyr(:, ~any(isnan(meas2.gyr), 1)), 2)
+magMean = mean(meas2.mag(:, ~any(isnan(meas2.mag), 1)), 2)
+
+accVar = var(meas2.acc(:, ~any(isnan(meas2.acc), 1)),1, 2)
+gyrVar = var(meas2.gyr(:, ~any(isnan(meas2.gyr), 1)),1, 2)
+magVar = var(meas2.mag(:, ~any(isnan(meas2.mag), 1)),1, 2)
+
+<span class="comment">% covariances</span>
+accCov = cov(meas2.acc(:, ~any(isnan(meas2.acc), 1))')
+gyrCov = cov(meas2.gyr(:, ~any(isnan(meas2.gyr), 1))')
+magCov = cov(meas2.mag(:, ~any(isnan(meas2.mag), 1))')
+
+calGyr = struct(<span class="string">'m'</span>,gyrMean,<span class="string">'R'</span>,gyrCov);
+calAcc = struct(<span class="string">'m'</span>,accMean,<span class="string">'R'</span>,accCov);
+calMag = struct(<span class="string">'m'</span>,magMean,<span class="string">'R'</span>,magCov);
+</pre>
+<pre class="codeoutput">
+accMean =
+
+   -0.3880
+    0.3047
+    9.8476
+
+
+gyrMean =
+
+    0.0016
+    0.0003
+    0.0014
+
+
+magMean =
+
+   10.2681
+   11.4308
+  -41.5895
+
+
+accVar =
+
+   1.0e-03 *
+
+    0.1128
+    0.1245
+    0.1829
+
+
+gyrVar =
+
+   1.0e-06 *
+
+    0.9645
+    0.6832
+    0.7389
+
+
+magVar =
+
+    0.0973
+    0.1057
+    0.1012
+
+
+accCov =
+
+   1.0e-03 *
+
+    0.1128    0.0010   -0.0285
+    0.0010    0.1245   -0.0068
+   -0.0285   -0.0068    0.1830
+
+
+gyrCov =
+
+   1.0e-06 *
+
+    0.9648    0.0391    0.0157
+    0.0391    0.6834    0.0598
+    0.0157    0.0598    0.7392
+
+
+magCov =
+
+    0.0973   -0.0072   -0.0063
+   -0.0072    0.1057   -0.0037
+   -0.0063   -0.0037    0.1012
+
+</pre>
+<img vspace="5" hspace="5" src="labreport_04.png" alt=""> <img vspace="5" hspace="5" src="labreport_05.png" alt=""> <img vspace="5" hspace="5" src="labreport_06.png" alt=""> <h2 id="7">3. Add the EKF time update step</h2>
+<p>
+<i><b>Include your time update function</b> from the preparations here:</i>
+</p>
+<p>
+<i>For simplicity, use the same function for the case with and without gyro support and differentiate the two, eg, by checking for empty gyro input.</i>
+</p>
+<pre class="language-matlab">
+<span class="keyword">function</span> [x, P] = tu_qw(x, P, omega, T, Rw)
+<span class="comment">% Implements the time update function, where omega is the measured</span>
+<span class="comment">% angular rate, T the time since the last measurement, and Rw the </span>
+<span class="comment">% process noise covariance matrix.</span>
+
+F = (eye(4) + 1/2 * Somega(omega)*T);   <span class="comment">% state propagation matrix</span>
+Gw = T/2 * Sq(x);                       <span class="comment">% process noise matrix (4x3)</span>
+
+x = F*x;                        <span class="comment">% state time update</span>
+P = F*P*F.' + Gw*Rw*Gw.';       <span class="comment">% process noice time update</span>
+[x, P] = mu_normalizeQ(x, P);   <span class="comment">% normalization</span>
+
+<span class="keyword">end</span>
+
+</pre>
+<p>
+<i><b>Motivate parameter choices:</b></i>
+</p>
+<pre class="codeinput">
+<span class="comment">% We choose the estimated gyro error covariance as the process noise</span>
+<span class="comment">% covariance matrix because its reasonable to assume that the process</span>
+<span class="comment">% noise is propartional to gyro error covariance.</span>
+</pre>
+<p>
+<b>Result</b>
+</p>
+<p>
+<i>Run the indicated code below to generate results to plot.</i>
+</p>
+<pre class="codeinput">
+<span class="keyword">if</span> ~inpublish  <span class="comment">% Don't recollect data during publish</span>
+  <span class="comment">% [xhat3, meas3] = ekfFilter([],[],calGyr);</span>
+  <span class="comment">% save DATAFILE -append xhat3 meas3</span>
+<span class="keyword">end</span>
+</pre>
+<pre class="codeinput">figure
+visDiff(xhat3, meas3);
+</pre>
+<img vspace="5" hspace="5" src="labreport_07.png" alt=""> <p>
+<b><i>Shortly describe your observations:</i></b>
+</p>
+<div>
+<ul>
+<li>
+<i>What has gyroscope measurements added?</i>
+</li>
+<li>
+<i>What is the difference between starting the program with the phone flat on the desk and in a random pose? Why?</i>
+</li>
+</ul>
+</div>
+<pre class="codeinput">
+<span class="comment">% When rotating the phone it largly follows google's representation. I.e.</span>
+<span class="comment">% the filter manage to approximate the angular velocity pretty well but not</span>
+<span class="comment">% the absolut angle.</span>
+
+<span class="comment">% When starting the program with the phone flat the z-direction corresponds</span>
+<span class="comment">% with the google filter. But when rotating the phone much there is a bias</span>
+<span class="comment">% introduced in the angles.</span>
+
+<span class="comment">% By starting the program in a random angle the angles still starts out in</span>
+<span class="comment">% a flat pose (z-angle = 0). We think that this is because we dont have a</span>
+<span class="comment">% measurment of absolut angle. Only a relative angle from integraing the</span>
+<span class="comment">% angular velocity.</span>
+</pre>
+<h2 id="12">4. Add the EKF accelerometer measurement update step</h2>
+<p>
+<i><b>Include your accelerometer measurement update function</b> from the preparations here:</i>
+</p>
+<pre class="language-matlab">
+<span class="keyword">function</span> [x, P] = mu_g(x, P, yacc, Ra, g0)
+<span class="comment">% Implements the accelerometer measurement update, where yacc is the </span>
+<span class="comment">% measurements from the accelerometer and Ra is the measurement noise </span>
+<span class="comment">% covariance matrix.</span>
+
+hx = Qq(x).'*g0;    <span class="comment">% measurment function (3x1)</span>
+[dQqdq0, dQqdq1, dQqdq2, dQqdq3] = dQqdq(x);   <span class="comment">% three dim tensor</span>
+
+<span class="comment">% Jacobian</span>
+H = [dQqdq0(3,:).' dQqdq1(3,:).' dQqdq2(3,:).' dQqdq3(3,:).']*(g0(3));
+<span class="comment">%H = [dQqdq0(:,3) dQqdq1(:,3) dQqdq2(:,3) dQqdq3(:,3)]*(-g0(3));</span>
+
+<span class="comment">% q0 = x(1); q1 = x(2); q2 = x(3); q3 = x(4);</span>
+<span class="comment">% g = 9.82;</span>
+<span class="comment">% H = -2*g*[ q2  q3  q0  q1;</span>
+<span class="comment">%           -q1 -q0  q3  q2;</span>
+<span class="comment">%            q0 -q1 -q2  q3 ];</span>
+
+<span class="comment">% EKF</span>
+S = Ra + H*P*H.';
+K = P*H.'*inv(S);
+eps = yacc - hx;
+
+<span class="comment">% MU</span>
+x = x + K*eps;
+P = P - K*H*P;
+[x, P] = mu_normalizeQ(x, P);   <span class="comment">% normalization</span>
+
+<span class="keyword">end</span>
+
+
+</pre>
+<p>
+<i><b>Motivate parameter choices:</b></i>
+</p>
+<pre class="codeinput">
+<span class="comment">% We used the covariance matrix from the calibration as maesurment noise</span>
+<span class="comment">% covariance matrix. I.e. the noise is assumed known.</span>
+</pre>
+<p>
+<b>Result</b>
+</p>
+<p>
+<i>Run the indicated code below to generate results to plot.</i>
+</p>
+<pre class="codeinput">
+<span class="keyword">if</span> ~inpublish  <span class="comment">% Don't recollect data during publish</span>
+  [xhat4, meas4] = ekfFilter([], calAcc, calGyr);
+  save <span class="string">DATAFILE</span> <span class="string">-append</span> <span class="string">xhat4</span> <span class="string">meas4</span>
+<span class="keyword">end</span>
+</pre>
+<pre class="codeinput">figure
+visDiff(xhat4, meas4);
+</pre>
+<img vspace="5" hspace="5" src="labreport_08.png" alt=""> <p>
+<i><b>Shortly describe your observations:</b></i>
+</p>
+<div>
+<ul>
+<li>
+<i>What has the accelerometer added?</i>
+</li>
+<li>
+<i>What happens when you shake or quickly slide the phone on a surface? Why?</i>
+</li>
+</ul>
+</div>
+<pre class="codeinput">
+<span class="comment">% With the measurment update for the acceleration measurment we eliminate</span>
+<span class="comment">% the bias in pitch and roll angle.</span>
+
+<span class="comment">% When the phone shakes on the surface we get distrurbances in roll and</span>
+<span class="comment">% pitch angle.</span>
+</pre>
+<h2 id="17">5. Add accelerometer outlier rejection</h2>
+<p>
+<i><b>Describe your accelerometer outlier rejection:</b></i>
+</p>
+<div>
+<ul>
+<li>
+<i>What is considered an outlier?</i>
+</li>
+<li>
+<i>What do you do when you encounter an outlier?</i>
+</li>
+</ul>
+</div>
+<pre class="codeinput">
+<span class="comment">% The measurement is considered an outlier if the norm of the measurement</span>
+<span class="comment">% deviates from the calibrated norm more than 0.5 m/s^2.</span>
+</pre>
+<p>
+<i><b>How did you implement the outlier rejection?</b></i>
+</p>
+<pre class="language-matlab">
+<span class="comment">% _Write code to clarify here._</span>
+</pre>
+<p>acc = data(1, 2:4)'; accBoundLow = calAcc.m(3)- 0.5; accBoundHigh = calAcc.m(3)+0.5; if ~any(isnan(acc)) &amp;&amp; ... % Acc measurements are available. (accBoundLow &lt; norm(acc)) &amp;&amp; (norm(acc) &lt; accBoundHigh) [x, P] = mu_g(x,P,acc-[calAcc.m(1:2);0],calAcc.R,[0;0;calAcc.m(3)]); ownView.setAccDist(0); else ownView.setAccDist(1); end</p>
+<p>
+<b>Result</b>
+</p>
+<p>
+<i>Run the indicated code below to generate results to plot.</i>
+</p>
+<pre class="codeinput">
+<span class="keyword">if</span> ~inpublish  <span class="comment">% Don't recollect data during publish</span>
+  [xhat5, meas5] = ekfFilter([], calAcc, calGyr);
+  save <span class="string">DATAFILE</span> <span class="string">-append</span> <span class="string">xhat5</span> <span class="string">meas5</span>
+<span class="keyword">end</span>
+</pre>
+<pre class="codeinput">figure
+visDiff(xhat5, meas5);
+</pre>
+<img vspace="5" hspace="5" src="labreport_09.png" alt=""> <p>
+<i><b>Shortly describe your observations:</b></i>
+</p>
+<div>
+<ul>
+<li>
+<i>What happens when you shake or quickly slide the phone on surface? Why?</i>
+</li>
+</ul>
+</div>
+<pre class="codeinput">
+<span class="comment">% We get less disturbences in the pitch and roll angle. This is because we</span>
+<span class="comment">% filter out the measurments effected by external forces except for</span>
+<span class="comment">% gravity. The norm of the acceleration should be around 9.81 m/s^2 at all</span>
+<span class="comment">% times when no forces is effecting the phone.</span>
+</pre>
+<h2 id="23">6. Add the EKF magnetometer measurement update step</h2>
+<p>
+<i><b>Include your magnetometer measurement update function</b> from the preparations here:</i>
+</p>
+<pre class="language-matlab">
+<span class="keyword">function</span> [x, P] = mu_m(x, P, ymag, Rm, m0)
+<span class="comment">% Implements a magnetometer measurement update, where ymag is the </span>
+<span class="comment">% measurements from the magnetometer.</span>
+
+hx = Qq(x).'*m0;    <span class="comment">% measurment function (3x1)</span>
+[dQqdq0, dQqdq1, dQqdq2, dQqdq3] = dQqdq(x);   <span class="comment">% three dim tensor</span>
+H1 = [dQqdq0(2,:).' dQqdq1(2,:).' dQqdq2(2,:).' dQqdq3(2,:).']*m0(2);
+H2 = [dQqdq0(3,:).' dQqdq1(3,:).' dQqdq2(3,:).' dQqdq3(3,:).']*m0(3);
+H = H1 + H2;    <span class="comment">% Jacobian</span>
+
+<span class="comment">% EKF</span>
+S = Rm + H*P*H.';
+K = P*H.'*inv(S);
+eps = ymag - hx;
+
+<span class="comment">% MU</span>
+x = x + K*eps;
+P = P - K*H*P;
+[x, P] = mu_normalizeQ(x, P);   <span class="comment">% normalization</span>
+
+<span class="keyword">end</span>
+
+
+</pre>
+<p>
+<i><b>Motivate parameter choices:</b></i>
+</p>
+<pre class="codeinput">
+<span class="comment">% We used the covariance matrix from the calibration as maesurment noise</span>
+<span class="comment">% covariance matrix. I.e. the noise is assumed known. Though the magnetic</span>
+<span class="comment">% field inside a building varies alot so the calibration may have to be</span>
+<span class="comment">% done in the spot you are about to use.</span>
+</pre>
+<p>
+<b>Result</b>
+</p>
+<p>
+<i>Run the indicated code below to generate results to plot.</i>
+</p>
+<pre class="codeinput">
+<span class="keyword">if</span> ~inpublish  <span class="comment">% Don't recollect data during publish</span>
+  [xhat6, meas6] = ekfFilter([], calAcc, calGyr, calMag);
+  save <span class="string">DATAFILE</span> <span class="string">-append</span> <span class="string">xhat6</span> <span class="string">meas6</span>
+<span class="keyword">end</span>
+</pre>
+<pre class="codeinput">figure
+visDiff(xhat6, meas6);
+</pre>
+<img vspace="5" hspace="5" src="labreport_10.png" alt=""> <p>
+<i><b>Shortly describe your observations:</b></i>
+</p>
+<div>
+<ul>
+<li>
+<i>What has the magnetometer added?</i>
+</li>
+<li>
+<i>What happens when you put the phone close to a magnet? (Use a refridgerator magnet, or hold the phone close to, eg, the keyboard which is usually magnetic.) Why?</i>
+</li>
+</ul>
+</div>
+<pre class="codeinput">
+<span class="comment">% The magnetometer has added information about the yaw angle to the</span>
+<span class="comment">% estimated pose. This has redused the overall orientation error.</span>
+
+<span class="comment">% When the phone is close to a magnet the yaw angle drifts and has a bias.</span>
+<span class="comment">% The magnet disturbes the magnatic field and the measurment equation</span>
+<span class="comment">% is nolonger valid. At the time 34 sec the phone is moved to a</span>
+<span class="comment">% refridgerator and you can see that the error increases rapidly.</span>
+</pre>
+<h2 id="28">7. Add magnetometer outlier rejection</h2>
+<p>
+<i><b>Describe your magnetometer outlier rejection:</b></i>
+</p>
+<div>
+<ul>
+<li>
+<i>What is considered an outlier?</i>
+</li>
+<li>
+<i>What do you do when you encounter an outlier?</i>
+</li>
+</ul>
+</div>
+<pre class="codeinput">
+<span class="comment">% The norm of the magnetometer measurment vector should stay constant.</span>
+</pre>
+<p>
+<i><b>How did you implement the outlier rejection?</b></i>
+</p>
+<pre class="codeinput">
+<span class="comment">% During the test we measured the norm of the magnetic field to around 43</span>
+<span class="comment">% micro Tesla. This value shanged with time which made this difficult.</span>
+<span class="comment">% The norm of the magnetic vector should be approximatly 43 so we rejected</span>
+<span class="comment">% magnetic measurments with a norm of 43 +- 20. Twenty was a parameter that</span>
+<span class="comment">% was tuned.</span>
+</pre>
+<pre class="language-matlab">
+<span class="comment">% _Write code to clarify here._</span>
+</pre>
+<pre class="codeinput">    <span class="comment">% mag = data(1, 8:10)';</span>
+    <span class="comment">% m0 = [0;sqrt(mag(1).^2 + mag(2).^2); mag(3)];</span>
+    <span class="comment">% magNorm = norm(calMag.m);</span>
+    <span class="comment">% magBoundLow = magNorm-20;</span>
+    <span class="comment">% magBoundHigh = magNorm+20;</span>
+    <span class="comment">% if ~any(isnan(mag)) &amp;&amp; ...   % Mag measurements are available.</span>
+    <span class="comment">%         (magBoundLow &lt; norm(mag)) &amp;&amp;  (norm(mag) &lt; magBoundHigh)</span>
+    <span class="comment">%     [x, P] = mu_m(x, P, mag, calMag.R, m0);</span>
+    <span class="comment">%     ownView.setMagDist(0);</span>
+    <span class="comment">% else</span>
+    <span class="comment">%     ownView.setMagDist(1);</span>
+    <span class="comment">% end</span>
+<span class="comment">%</span>
+</pre>
+<p>
+<b>Result</b>
+</p>
+<p>
+<i>Run the indicated code below to generate results to plot. Save the resulting matrices in a mat-file, just in case you have to restart matlab before compiling the report.</i>
+</p>
+<pre class="codeinput">
+<span class="keyword">if</span> ~inpublish  <span class="comment">% Don't recollect data during publish</span>
+  [xhat7, meas7] = ekfFilter([], calAcc, calGyr, calMag);
+  save <span class="string">DATAFILE</span> <span class="string">-append</span> <span class="string">xhat7</span> <span class="string">meas7</span>
+<span class="keyword">end</span>
+</pre>
+<pre class="codeinput">figure
+visDiff(xhat7, meas7);
+</pre>
+<img vspace="5" hspace="5" src="labreport_11.png" alt=""> <p>
+<i><b>Shortly describe your observations:</b></i>
+</p>
+<div>
+<ul>
+<li>
+<i>What happens when you put the phone close to a magnet? Why?</i>
+</li>
+</ul>
+</div>
+<pre class="codeinput">
+<span class="comment">% When outlier rejection is used the estimated orientation is not visibly</span>
+<span class="comment">% improved compared to the estimate computed without outlier rejection.</span>
+
+<span class="comment">% Close to a magnet the magnetometer is always disturbed and the</span>
+<span class="comment">% magnetometer measurment are rejected.</span>
+</pre>
+<h2 id="34">8. Test your filter without gyroscope measurements</h2>
+<p>
+<i>The easiest way to do this is to run your full filter implementation and switch gyro measurements on and off in the app.</i>
+</p>
+<p>
+<b>Result</b>
+</p>
+<p>
+<i>Run the indicated code below to generate results to plot.</i>
+</p>
+<pre class="codeinput">
+<span class="keyword">if</span> ~inpublish  <span class="comment">% Don't recollect data during publish</span>
+  [xhat8, meas8] = ekfFilter([], calAcc, calGyr, calMag);
+  save <span class="string">DATAFILE</span> <span class="string">-append</span> <span class="string">xhat8</span> <span class="string">meas8</span>
+<span class="keyword">end</span>
+figure
+visDiff(xhat8, meas8);
+</pre>
+<img vspace="5" hspace="5" src="labreport_12.png" alt=""> <p>
+<i><b>Shortly describe your observations:</b></i>
+</p>
+<div>
+<ul>
+<li>
+<i>How does the behavor differ when using and not the gyroscope?</i>
+</li>
+<li>
+<i>Some phones has no gyroscope, to reduce the production cost and preserve battery. How does that affect their ability to estimate orientation?</i>
+</li>
+</ul>
+</div>
+<pre class="codeinput">
+<span class="comment">% When the gyroscope is not used the time update step assums that the</span>
+<span class="comment">% orientation is constant. This makes the estimate very unresponsive to</span>
+<span class="comment">% fast changes to orientation.</span>
+<span class="comment">% For every iteration the state covariance is</span>
+<span class="comment">% increased according to P = P + Gw*Rw*Gw.'; puting more trust in the</span>
+<span class="comment">% measurments and slowly converging to the correct orientation.</span>
+
+<span class="comment">% This makes it usless to use a time update step because we do not know the</span>
+<span class="comment">% direction of the orientation change rate. We tested to tune the process noise parameter to</span>
+<span class="comment">% very high. This makes the orientation to converge faster but we can see</span>
+<span class="comment">% the it is has difficulty to determine the direction of rotation when</span>
+<span class="comment">% moving the phone quick.</span>
+
+<span class="comment">% When sliding the phone the z-direction stays good but the pitch and roll</span>
+<span class="comment">% gets alot of disturbances. The yew is not working very good.</span>
+</pre>
+<h2 id="37">9. If you are interested and have time</h2>
+<p>
+<i>No need to report back if you did this, but feel free if you did.</i>
+</p>
+<h2 id="38">APPENDIX: Main loop</h2>
+<pre class="language-matlab">
+<span class="keyword">function</span> [xhat, meas] = ekfFilter(fname, calAcc, calGyr, calMag)
+<span class="comment">% FILTERTEMPLATE  Filter template</span>
+<span class="comment">%</span>
+<span class="comment">% This is a template function for how to collect and filter data</span>
+<span class="comment">% sent from a smartphone live. As you implement your own orientation </span>
+<span class="comment">% estimate, it will be visualized in a simple illustration. If the </span>
+<span class="comment">% orientation estimate is checked in the Sensor Fusion app, it will be </span>
+<span class="comment">% displayed in a separate view.</span>
+<span class="comment">% </span>
+<span class="comment">% [xhat, meas] = FILTERTEMPLATE() starts a server that the Sensor Fusion</span>
+<span class="comment">% app can connect to and runs the implemented filter. Interrupting the code</span>
+<span class="comment">% yields the result in xhat and meas.</span>
+<span class="comment">%</span>
+<span class="comment">% [xhat, meas] = FILTERTEMPLATE(fname) uses the data in fname as the</span>
+<span class="comment">% measurement source instead of a stream. The function returns when the</span>
+<span class="comment">% data file has been completely parsed.</span>
+<span class="comment">%</span>
+<span class="comment">% Input</span>
+<span class="comment">% ------</span>
+<span class="comment">% fname: string</span>
+<span class="comment">%       Path to data file</span>
+<span class="comment">% </span>
+<span class="comment">% calAcc/calGyr/calMag: struct with fields:</span>
+<span class="comment">%       m: bias mean</span>
+<span class="comment">%       R: bias covariance</span>
+<span class="comment">%</span>
+<span class="comment">% Output</span>
+<span class="comment">% ------</span>
+<span class="comment">% xhat: struct with fields:</span>
+<span class="comment">%       t: timestamp (1 x T)</span>
+<span class="comment">%       x: state estimate for corresponding timestamp (nx x T)</span>
+<span class="comment">%       P: state covariance for corresponding timestamp (nx x nx x T)</span>
+<span class="comment">% </span>
+<span class="comment">% meas: struct with fields:</span>
+<span class="comment">%       t: timestamp (1 x T)</span>
+<span class="comment">%       acc: accelerometer measurement for corresponding timestamp (3 x T)</span>
+<span class="comment">%       gyr: gyroscope measurement for corresponding timestamp (3 xcalAcc T)</span>
+<span class="comment">%       mag: magnetometer measurement for corresponding timestamp (3 x T)</span>
+<span class="comment">%       orient: orientation quaternion from the phone for corresponding </span>
+<span class="comment">%               timestamp (4 x T)</span>
+<span class="comment">%</span>
+<span class="comment">% Measurements not available are marked with NaNs.</span>
+
+<span class="comment">  %% Setup necessary infrastructure</span>
+  import(<span class="string">'se.hendeby.sensordata.*'</span>);  <span class="comment">% Used to receive data % [x, P] = tu_qw(x,P,[],T,Rw);.</span>
+
+  DISPLAY_FREQ = 10; <span class="comment">% [Hz]  Frequency of update of the visualization</span>
+
+<span class="comment">  %% Filter settings</span>
+  t0 = [];  <span class="comment">% Initial time (initialize on first data received)</span>
+  nx = 4;
+  <span class="comment">% Add your filter settings here.</span>
+
+  <span class="comment">% Current filter state.</span>
+  x = [1; 0; 0; 0];
+  P = eye(nx, nx);
+
+  <span class="comment">% Saved filter states.</span>
+  xhat = struct(<span class="string">'t'</span>, zeros(1, 0),<span class="keyword">...</span>
+                <span class="string">'x'</span>, zeros(nx, 0),<span class="keyword">...</span>
+                <span class="string">'P'</span>, zeros(nx, nx, 0));
+
+  meas = struct(<span class="string">'t'</span>, zeros(1, 0),<span class="keyword">...</span>
+                <span class="string">'acc'</span>, zeros(3, 0),<span class="keyword">...</span>
+                <span class="string">'gyr'</span>, zeros(3, 0),<span class="keyword">...</span>
+                <span class="string">'mag'</span>, zeros(3, 0),<span class="keyword">...</span>
+                <span class="string">'orient'</span>, zeros(4, 0));
+  <span class="keyword">try</span>
+<span class="comment">    %% Create data link</span>
+    err_hint = [<span class="string">'Unsuccessful loading of sensordata.jar!\n'</span>,<span class="keyword">...</span>
+        <span class="string">'Make sure to run startup.m before attempting to run this function.'</span>];
+    <span class="keyword">if</span> nargin == 0 || isempty(fname)
+      server = StreamSensorDataReader(3400);
+      err_hint = [<span class="string">'Unsuccessful connecting to client!\n'</span>,<span class="keyword">...</span>
+        <span class="string">'Make sure to start streaming from the phone *after* starting this function.'</span>];
+    <span class="keyword">else</span>
+      server = FileSensorDataReader(fname);
+      err_hint = sprintf([<span class="string">'Unsuccessful reading data from file!\n'</span>,<span class="keyword">...</span>
+        <span class="string">'Make sure ''%s'' is the correct path to the log file.'</span>], fname);
+    <span class="keyword">end</span>
+    <span class="comment">% Makes sure to resources are returned.</span>
+    sentinel = onCleanup(@() server.stop());
+
+    server.start();  <span class="comment">% Start data reception.</span>
+    clear <span class="string">err_hint</span>
+  <span class="keyword">catch</span> e
+    e = e.addCause(MException(sprintf(<span class="string">'%s:UnableToConnect'</span>, mfilename), err_hint));
+    rethrow(e);
+  <span class="keyword">end</span>
+
+  <span class="comment">% Used for visualization.</span>
+  figure(1);
+  subplot(1, 2, 1);
+  ownView = OrientationView(<span class="string">'Own filter'</span>, gca);  <span class="comment">% Used for visualization.</span>
+  ownView.activateKeyboardCallback;
+  googleView = [];
+  tnextdisp = 0;  <span class="comment">% Next time to update the visualization</span>
+
+<span class="comment">  %% Filter loop</span>
+  <span class="comment">% Repeat while data is available and q hasn't been pressed</span>
+  <span class="keyword">while</span> server.status() &amp;&amp; ~ownView.quit
+    <span class="comment">% Get the next measurement set, assume all measurements</span>
+    <span class="comment">% within the next 5 ms are concurrent (suitable for sampling</span>
+    <span class="comment">% in 100Hz).</span>
+    data = server.getNext(5);
+
+    <span class="keyword">if</span> isnan(data(1))  <span class="comment">% No new data received</span>
+      <span class="keyword">continue</span>;
+    <span class="keyword">end</span>
+    t = data(1)/1000;  <span class="comment">% Extract current time</span>
+
+    <span class="keyword">if</span> isempty(t0)  <span class="comment">% Initialize t0</span>
+      t0 = t;
+    <span class="keyword">end</span>
+
+    gyr = data(1, 5:7)';
+    q = 1; <span class="comment">% Tuning parameter (process noise)</span>
+    <span class="keyword">if</span> ~any(isnan(gyr))  <span class="comment">% Gyro measurements are available.</span>
+        [x, P] = tu_qw(x,P,gyr-calGyr.m,0.01,(calGyr.R)*q);
+    <span class="keyword">else</span>
+        [x, P] = tu_q(x,P,0.005,(calGyr.R)*q);
+    <span class="keyword">end</span>
+
+    acc = data(1, 2:4)';
+    accBoundLow = calAcc.m(3)- 0.5;
+    accBoundHigh = calAcc.m(3)+0.5;
+    <span class="keyword">if</span> ~any(isnan(acc)) &amp;&amp; <span class="keyword">...</span><span class="comment">           % Acc measurements are available.</span>
+            (accBoundLow &lt; norm(acc)) &amp;&amp;  (norm(acc) &lt; accBoundHigh) 
+        [x, P] = mu_g(x,P,acc-[calAcc.m(1:2);0],calAcc.R,[0;0;calAcc.m(3)]);
+        ownView.setAccDist(0);
+    <span class="keyword">else</span>
+        ownView.setAccDist(1);
+    <span class="keyword">end</span>
+
+    mag = data(1, 8:10)';
+    m0 = [0;sqrt(mag(1).^2 + mag(2).^2); mag(3)];
+    magNorm = norm(calMag.m);
+    magBoundLow = magNorm-10;
+    magBoundHigh = magNorm+10;
+    <span class="comment">%if ~any(isnan(mag))</span>
+    <span class="keyword">if</span> ~any(isnan(mag)) &amp;&amp; <span class="keyword">...</span><span class="comment">   % Mag measurements are available.          </span>
+            (magBoundLow &lt; norm(mag)) &amp;&amp;  (norm(mag) &lt; magBoundHigh) 
+        [x, P] = mu_m(x, P, mag, calMag.R, m0);
+        ownView.setMagDist(0);
+    <span class="keyword">else</span>
+        ownView.setMagDist(1);
+    <span class="keyword">end</span>
+
+    orientation = data(1, 18:21)';  <span class="comment">% Google's orientation estimate.</span>
+
+    <span class="comment">% Visualize result</span>
+    <span class="keyword">if</span> t &gt;= tnextdisp
+      tnextdisp = t + 1/DISPLAY_FREQ;  <span class="comment">% Next vizualization update</span>
+      setOrientation(ownView, x(1:4));
+      title(ownView, <span class="string">'OWN'</span>, <span class="string">'FontSize'</span>, 16);
+      <span class="keyword">if</span> ~any(isnan(orientation))
+        <span class="keyword">if</span> isempty(googleView)
+          subplot(1, 2, 2);
+          <span class="comment">% Used for visualization.</span>
+          googleView = OrientationView(<span class="string">'Google filter'</span>, gca);
+        <span class="keyword">end</span>
+        setOrientation(googleView, orientation);
+        title(googleView, <span class="string">'GOOGLE'</span>, <span class="string">'FontSize'</span>, 16);
+      <span class="keyword">end</span>
+    <span class="keyword">end</span>
+
+    <span class="comment">% Save estimates</span>
+    xhat.x(:, end+1) = x;
+    xhat.P(:, :, end+1) = P;
+    xhat.t(end+1) = t - t0;
+
+    meas.t(end+1) = t - t0;
+    meas.acc(:, end+1) = acc;
+    meas.gyr(:, end+1) = gyr;
+    meas.mag(:, end+1) = mag;
+    meas.orient(:, end+1) = orientation;
+  <span class="keyword">end</span>
+<span class="keyword">end</span>
+
+</pre>
+<p class="footer">
+<br>
+<a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2023b</a>
+<br>
+</p>
+</div>
+<!--
+##### SOURCE BEGIN #####
+%% TSRT14, Lab 2: Orientation
+% _This lab report describes the experiences made while working with lab 2
+% in TSRT14 Sensor Fusion._
+%
+%% *Group members:*
+%
+% # NN1 (YYMMDD-NNNN), LiU-ID
+% # NN2 (YYMMDD-NNNN), LiU-ID
+%
+%% _Usage_
+% _This file is intended to be a template for reporting the results on lab
+% 2. Use the function names as indicated in the preparatory lab work (these
+% are included at appropriate places), and copy filterTempate.m into
+% ekfFilter.m before starting to make your changes (it will be included at
+% the end of the report for reference)._
+%
+% _There is no need to be talkative when answering the questions, assume
+% that the person reading the report has read the lab instructions. The
+% purpose is to show that you have been able to observe and experience the
+% important aspects of the lab and do not miss out on anything important._
+%
+% _Use the different cells in this file to collect data for the plots you
+% are asked for in each steps of the lab. Running the cells interactively
+% will collect a dataset, which is then saved in |DATAFILE.mat|. The
+% collection of datasets are then extracted when publishing this file,
+% to make a report you can hand in._
+%
+% _Before publishing, remove any and all text in italic (lines starting and
+% ending with an underscore (_)) to minimize the report length. Make sure to
+% publish to pdf._
+
+if inpublish  % Load saved data when publishing.
+  load DATAFILE
+end
+
+
+%% 1. Connect the phone with your lab computer
+% *No need to document this step.*
+
+%% 2. Get to know your data
+% *Shortly describe your observations?*
+
+if ~inpublish  % Don't recollect data during publish
+  %[xhat2, meas2] = filterTemplate();
+  %save DATAFILE -append xhat2 meas2
+end
+%%
+
+% _Put your code to visualize the data here_
+
+figure(1),clf
+subplot(3,1,1)
+plot(meas2.t,meas2.acc(1,:))
+title('Acc. meas2 in x-axis')
+subplot(3,1,2)
+plot(meas2.t,meas2.acc(2,:))
+title('Acc. meas2 in y-axis')
+subplot(3,1,3)
+plot(meas2.t,meas2.acc(3,:))
+title('Acc. meas2 in z-axis')
+
+figure(2),clf
+subplot(3,1,1)
+plot(meas2.t,meas2.gyr(1,:))
+title('Gyr meas2 in x-axis')
+subplot(3,1,2)
+plot(meas2.t,meas2.gyr(2,:))
+title('Gyr meas2 in y-axis')
+subplot(3,1,3)
+plot(meas2.t,meas2.gyr(3,:))
+title('Gyr meas2 in z-axis')
+
+figure(3),clf
+subplot(3,1,1)
+plot(meas2.t,meas2.mag(1,:))
+title('Mag. meas2 in x-axis')
+subplot(3,1,2)
+plot(meas2.t,meas2.mag(2,:))
+title('Mag. meas2 in y-axis')
+subplot(3,1,3)
+plot(meas2.t,meas2.mag(3,:))
+title('Mag. meas2 in z-axis')
+
+
+%%
+% *Result*
+%
+% * _A histogram of the measurements for each sensor and axis._
+% * _A plot of the signals over time. If there are trends figure out a way
+% to deal with these._
+% * _The determined average acceleration vector, angular velocity vector,
+% and magnetic field, and their respective covariance matrices._
+
+clc
+
+% Plot estimated normal distributins for acc.
+figure(4), clf
+subplot(3,1,1)
+histfit(meas2.acc(1, ~any(isnan(meas2.acc(1,:)), 1)),21)
+title('x-axis acceleration')
+subplot(3,1,2)
+histfit(meas2.acc(2, ~any(isnan(meas2.acc(2,:)), 1)),21)
+title('y-axis acceleration')
+subplot(3,1,3)
+histfit(meas2.acc(3, ~any(isnan(meas2.acc(3,:)), 1)),21)
+title('z-axis acceleration')
+
+% Plot estimated normal distributins for gyr.
+figure(5), clf
+subplot(3,1,1)
+histfit(meas2.gyr(1, ~any(isnan(meas2.gyr(1,:)), 1)),21)
+title('x-axis gyr')
+subplot(3,1,2)
+histfit(meas2.gyr(2, ~any(isnan(meas2.gyr(2,:)), 1)),21)
+title('y-axis gyr')
+subplot(3,1,3)
+histfit(meas2.gyr(3, ~any(isnan(meas2.gyr(3,:)), 1)),21)
+title('z-axis gyr')
+
+% Plot estimated normal distributins for mag.
+figure(6), clf
+subplot(3,1,1)
+histfit(meas2.mag(1, ~any(isnan(meas2.mag(1,:)), 1)),21)
+title('x-axis mag')
+subplot(3,1,2)
+histfit(meas2.mag(2, ~any(isnan(meas2.mag(2,:)), 1)),21)
+title('y-axis mag')
+subplot(3,1,3)
+histfit(meas2.mag(3, ~any(isnan(meas2.mag(3,:)), 1)),21)
+title('z-axis mag')
+
+
+% Calculate mean and variances off acceleration measurments
+accMean = mean(meas2.acc(:, ~any(isnan(meas2.acc), 1)), 2)
+gyrMean = mean(meas2.gyr(:, ~any(isnan(meas2.gyr), 1)), 2)
+magMean = mean(meas2.mag(:, ~any(isnan(meas2.mag), 1)), 2)
+
+accVar = var(meas2.acc(:, ~any(isnan(meas2.acc), 1)),1, 2)
+gyrVar = var(meas2.gyr(:, ~any(isnan(meas2.gyr), 1)),1, 2)
+magVar = var(meas2.mag(:, ~any(isnan(meas2.mag), 1)),1, 2)
+
+% covariances
+accCov = cov(meas2.acc(:, ~any(isnan(meas2.acc), 1))')
+gyrCov = cov(meas2.gyr(:, ~any(isnan(meas2.gyr), 1))')
+magCov = cov(meas2.mag(:, ~any(isnan(meas2.mag), 1))')
+
+calGyr = struct('m',gyrMean,'R',gyrCov);
+calAcc = struct('m',accMean,'R',accCov);
+calMag = struct('m',magMean,'R',magCov);
+
+%% 3. Add the EKF time update step
+% _*Include your time update function* from the
+% preparations here:_
+%
+% _For simplicity, use the same function for the case with and without gyro
+% support and differentiate the two, eg, by checking for empty gyro input._
+%
+% <include>tu_qw.m</include>
+%
+%%
+% _*Motivate parameter choices:*_
+%
+
+% We choose the estimated gyro error covariance as the process noise
+% covariance matrix because its reasonable to assume that the process
+% noise is propartional to gyro error covariance.
+%%
+% *Result*
+%
+% _Run the indicated code below to generate results to plot._
+if ~inpublish  % Don't recollect data during publish
+  % [xhat3, meas3] = ekfFilter([],[],calGyr);
+  % save DATAFILE -append xhat3 meas3
+end
+%%
+figure
+visDiff(xhat3, meas3);
+%%
+% *_Shortly describe your observations:_*
+%
+% * _What has gyroscope measurements added?_
+% * _What is the difference between starting the program with the phone flat
+%   on the desk and in a random pose?  Why?_
+
+% When rotating the phone it largly follows google's representation. I.e.
+% the filter manage to approximate the angular velocity pretty well but not
+% the absolut angle.
+
+% When starting the program with the phone flat the z-direction corresponds
+% with the google filter. But when rotating the phone much there is a bias
+% introduced in the angles.
+
+% By starting the program in a random angle the angles still starts out in
+% a flat pose (z-angle = 0). We think that this is because we dont have a 
+% measurment of absolut angle. Only a relative angle from integraing the 
+% angular velocity.
+
+%% 4. Add the EKF accelerometer measurement update step
+% _*Include your accelerometer measurement update function* from the
+% preparations here:_
+%
+% <include>mu_g.m</include>
+%
+%%
+% _*Motivate parameter choices:*_
+%
+
+% We used the covariance matrix from the calibration as maesurment noise
+% covariance matrix. I.e. the noise is assumed known.
+
+%%
+% *Result*
+%
+% _Run the indicated code below to generate results to plot._
+if ~inpublish  % Don't recollect data during publish
+  [xhat4, meas4] = ekfFilter([], calAcc, calGyr);
+  save DATAFILE -append xhat4 meas4
+end
+%%
+figure
+visDiff(xhat4, meas4);
+%%
+% _*Shortly describe your observations:*_
+%
+% * _What has the accelerometer added?_
+% * _What happens when you shake or quickly slide the phone on a surface?
+%   Why?_
+%
+
+% With the measurment update for the acceleration measurment we eliminate
+% the bias in pitch and roll angle.
+
+% When the phone shakes on the surface we get distrurbances in roll and
+% pitch angle.
+
+%% 5. Add accelerometer outlier rejection
+% _*Describe your accelerometer outlier rejection:*_
+%
+% * _What is considered an outlier?_
+% * _What do you do when you encounter an outlier?_
+
+% The measurement is considered an outlier if the norm of the measurement
+% deviates from the calibrated norm more than 0.5 m/s^2.
+
+%%
+% _*How did you implement the outlier rejection?*_
+%%
+%
+%   % _Write code to clarify here._
+%
+    % 
+    % acc = data(1, 2:4)';
+    % accBoundLow = calAcc.m(3)- 0.5;
+    % accBoundHigh = calAcc.m(3)+0.5;
+    % if ~any(isnan(acc)) && ...           % Acc measurements are available.
+    %         (accBoundLow < norm(acc)) &&  (norm(acc) < accBoundHigh) 
+    %     [x, P] = mu_g(x,P,acc-[calAcc.m(1:2);0],calAcc.R,[0;0;calAcc.m(3)]);
+    %     ownView.setAccDist(0);
+    % else
+    %     ownView.setAccDist(1);
+    % end
+
+%%
+% *Result*
+%
+% _Run the indicated code below to generate results to plot._
+if ~inpublish  % Don't recollect data during publish
+  [xhat5, meas5] = ekfFilter([], calAcc, calGyr);
+  save DATAFILE -append xhat5 meas5
+end
+%%
+figure
+visDiff(xhat5, meas5);
+%%
+% _*Shortly describe your observations:*_
+%
+% * _What happens when you shake or quickly slide the phone on surface?
+%   Why?_
+
+% We get less disturbences in the pitch and roll angle. This is because we
+% filter out the measurments effected by external forces except for
+% gravity. The norm of the acceleration should be around 9.81 m/s^2 at all
+% times when no forces is effecting the phone.
+
+%% 6. Add the EKF magnetometer measurement update step
+% _*Include your magnetometer measurement update function* from the
+% preparations here:_
+%
+% <include>mu_m.m</include>
+%
+%%
+% _*Motivate parameter choices:*_
+%
+
+% We used the covariance matrix from the calibration as maesurment noise
+% covariance matrix. I.e. the noise is assumed known. Though the magnetic
+% field inside a building varies alot so the calibration may have to be
+% done in the spot you are about to use.
+
+%%
+% *Result*
+%
+% _Run the indicated code below to generate results to plot._
+if ~inpublish  % Don't recollect data during publish
+  [xhat6, meas6] = ekfFilter([], calAcc, calGyr, calMag);
+  save DATAFILE -append xhat6 meas6
+end
+%%
+figure
+visDiff(xhat6, meas6);
+%%
+% _*Shortly describe your observations:*_
+%
+% * _What has the magnetometer added?_
+% * _What happens when you put the phone close to a magnet?  (Use a
+%   refridgerator magnet, or hold the phone close to, eg, the keyboard
+%   which is usually magnetic.)  Why?_
+
+% The magnetometer has added information about the yaw angle to the 
+% estimated pose. This has redused the overall orientation error.
+
+% When the phone is close to a magnet the yaw angle drifts and has a bias.
+% The magnet disturbes the magnatic field and the measurment equation
+% is nolonger valid. At the time 34 sec the phone is moved to a 
+% refridgerator and you can see that the error increases rapidly.
+
+%% 7. Add magnetometer outlier rejection
+% _*Describe your magnetometer outlier rejection:*_
+%
+% * _What is considered an outlier?_
+% * _What do you do when you encounter an outlier?_
+%
+
+% The norm of the magnetometer measurment vector should stay constant. 
+
+
+%%
+% _*How did you implement the outlier rejection?*_
+
+% During the test we measured the norm of the magnetic field to around 43
+% micro Tesla. This value shanged with time which made this difficult.
+% The norm of the magnetic vector should be approximatly 43 so we rejected
+% magnetic measurments with a norm of 43 +- 20. Twenty was a parameter that
+% was tuned.
+%%
+%
+%   % _Write code to clarify here._
+
+    % mag = data(1, 8:10)';
+    % m0 = [0;sqrt(mag(1).^2 + mag(2).^2); mag(3)];
+    % magNorm = norm(calMag.m);
+    % magBoundLow = magNorm-20;
+    % magBoundHigh = magNorm+20;
+    % if ~any(isnan(mag)) && ...   % Mag measurements are available.          
+    %         (magBoundLow < norm(mag)) &&  (norm(mag) < magBoundHigh) 
+    %     [x, P] = mu_m(x, P, mag, calMag.R, m0);
+    %     ownView.setMagDist(0);
+    % else
+    %     ownView.setMagDist(1);
+    % end
+%
+%%
+% *Result*
+%
+% _Run the indicated code below to generate results to plot.  Save the
+% resulting matrices in a mat-file, just in case you have to restart matlab
+% before compiling the report._
+if ~inpublish  % Don't recollect data during publish
+  [xhat7, meas7] = ekfFilter([], calAcc, calGyr, calMag);
+  save DATAFILE -append xhat7 meas7
+end
+%%
+figure
+visDiff(xhat7, meas7);
+%%
+% _*Shortly describe your observations:*_
+%
+% * _What happens when you put the phone close to a magnet?  Why?_
+
+% When outlier rejection is used the estimated orientation is not visibly
+% improved compared to the estimate computed without outlier rejection.
+
+% Close to a magnet the magnetometer is always disturbed and the
+% magnetometer measurment are rejected. 
+
+%% 8. Test your filter without gyroscope measurements
+% _The easiest way to do this is to run your full filter implementation and
+% switch gyro measurements on and off in the app._
+%
+%%
+% *Result*
+%
+% _Run the indicated code below to generate results to plot._
+if ~inpublish  % Don't recollect data during publish
+  [xhat8, meas8] = ekfFilter([], calAcc, calGyr, calMag);
+  save DATAFILE -append xhat8 meas8
+end
+figure
+visDiff(xhat8, meas8);
+%%
+% _*Shortly describe your observations:*_
+%
+% * _How does the behavor differ when using and not the gyroscope?_
+% * _Some phones has no gyroscope, to reduce the production cost and
+%   preserve battery.  How does that affect their ability to estimate
+%   orientation?_
+
+% When the gyroscope is not used the time update step assums that the
+% orientation is constant. This makes the estimate very unresponsive to
+% fast changes to orientation.
+% For every iteration the state covariance is
+% increased according to P = P + Gw*Rw*Gw.'; puting more trust in the
+% measurments and slowly converging to the correct orientation.
+
+% This makes it usless to use a time update step because we do not know the
+% direction of the orientation change rate. We tested to tune the process noise parameter to 
+% very high. This makes the orientation to converge faster but we can see
+% the it is has difficulty to determine the direction of rotation when
+% moving the phone quick. 
+
+% When sliding the phone the z-direction stays good but the pitch and roll 
+% gets alot of disturbances. The yew is not working very good.
+
+%% 9. If you are interested and have time
+% _No need to report back if you did this, but feel free if you did._
+
+%% APPENDIX: Main loop
+%
+% <include>ekfFilter.m</include>
+%
+
+##### SOURCE END #####
+-->
+</body>
+</html>

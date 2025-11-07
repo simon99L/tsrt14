@@ -1,0 +1,36 @@
+%% Init
+initSigSys
+
+%% ========================================================================
+% ===========================  Example 2.1  ===============================
+% =========================================================================
+clc
+figure(1);clf
+p1 = [0;0]; % sensor pos 1
+p2 = [2;0]; % sensor pos 2
+x0 = [1;1]; % target pos
+Y1 = ndist(x0,0.05*[1 -0.8;-0.8 1]);    % create distribution 1 (dim 2)
+Y2 = ndist(x0,0.05*[1 0.8;0.8 1]);      % create distribution 2 (dim 2)
+y1 = rand(Y1,20);   % create 20 samples from distr 1
+y2 = rand(Y2,20);   % create 20 samples from distr 2
+plot2(Y1,Y2,'conf',90,'legend','off','markersize',18)   % plot distr
+hold on
+% plot the data points by converting the raw data to pdfclass object
+plot2(empdist(y1),empdist(y2),'conf',90,'legend', 'off','linewidth',2)
+axis([-0.5 2.5 -0.5 1.5])
+hold on
+plot(p1(1),p1(2),'*b',p2(1),p2(2),'*g','linewidth',2) % plot sensor pos
+text(p1(1),p1(2),'S1')  % add text to data point
+text(p2(1),p2(2),'S2')  % add text to data point
+
+%% ========================================================================
+% ===========================  Example 2.2  ===============================
+% =========================================================================
+clc
+figure(2);clf
+
+sm = sensormod('[x;x]',[2 0 4 0]);
+sm.x0 = x0;
+sm.pe = blkdiag(cov(Y1),cov(Y2));
+y = simulate(sm,1);
+xls = ls()
