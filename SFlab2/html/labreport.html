@@ -7,9 +7,9 @@ This HTML was auto-generated from MATLAB code.
 To make changes, update the MATLAB code and republish this document.
       -->
 <title>TSRT14, Lab 2: Orientation</title>
-<meta name="generator" content="MATLAB 23.2">
+<meta name="generator" content="MATLAB 24.2">
 <link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
-<meta name="DC.date" content="2024-05-10">
+<meta name="DC.date" content="2025-11-08">
 <meta name="DC.source" content="labreport.m">
 <style type="text/css">
 html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
@@ -162,8 +162,8 @@ table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px soli
 </p>
 <pre class="codeinput">
 <span class="keyword">if</span> ~inpublish  <span class="comment">% Don't recollect data during publish</span>
-  <span class="comment">%[xhat2, meas2] = filterTemplate();</span>
-  <span class="comment">%save DATAFILE -append xhat2 meas2</span>
+  [xhat2, meas2] = filterTemplate();
+  save <span class="string">DATAFILE</span> <span class="string">-append</span> <span class="string">xhat2</span> <span class="string">meas2</span>
 <span class="keyword">end</span>
 </pre>
 <pre class="codeinput">
@@ -278,73 +278,73 @@ calMag = struct(<span class="string">'m'</span>,magMean,<span class="string">'R'
 <pre class="codeoutput">
 accMean =
 
-   -0.3880
-    0.3047
-    9.8476
+   -0.3685
+    0.3992
+    9.8728
 
 
 gyrMean =
 
-    0.0016
-    0.0003
-    0.0014
+    0.0013
+    0.0007
+    0.0009
 
 
 magMean =
 
-   10.2681
-   11.4308
-  -41.5895
+   10.7324
+    6.7629
+  -41.4435
 
 
 accVar =
 
    1.0e-03 *
 
-    0.1128
-    0.1245
-    0.1829
+    0.1555
+    0.1514
+    0.2705
 
 
 gyrVar =
 
-   1.0e-06 *
+   1.0e-05 *
 
-    0.9645
-    0.6832
-    0.7389
+    0.1011
+    0.0805
+    0.0787
 
 
 magVar =
 
-    0.0973
-    0.1057
-    0.1012
+    0.0966
+    0.0911
+    0.0928
 
 
 accCov =
 
    1.0e-03 *
 
-    0.1128    0.0010   -0.0285
-    0.0010    0.1245   -0.0068
-   -0.0285   -0.0068    0.1830
+    0.1556    0.0134   -0.0764
+    0.0134    0.1515   -0.0212
+   -0.0764   -0.0212    0.2707
 
 
 gyrCov =
 
-   1.0e-06 *
+   1.0e-05 *
 
-    0.9648    0.0391    0.0157
-    0.0391    0.6834    0.0598
-    0.0157    0.0598    0.7392
+    0.1012    0.0097    0.0060
+    0.0097    0.0805    0.0122
+    0.0060    0.0122    0.0787
 
 
 magCov =
 
-    0.0973   -0.0072   -0.0063
-   -0.0072    0.1057   -0.0037
-   -0.0063   -0.0037    0.1012
+    0.0966   -0.0053   -0.0016
+   -0.0053    0.0912    0.0040
+   -0.0016    0.0040    0.0929
 
 </pre>
 <img vspace="5" hspace="5" src="labreport_04.png" alt=""> <img vspace="5" hspace="5" src="labreport_05.png" alt=""> <img vspace="5" hspace="5" src="labreport_06.png" alt=""> <h2 id="7">3. Add the EKF time update step</h2>
@@ -393,7 +393,19 @@ P = F*P*F.' + Gw*Rw*Gw.';       <span class="comment">% process noice time updat
 <pre class="codeinput">figure
 visDiff(xhat3, meas3);
 </pre>
-<img vspace="5" hspace="5" src="labreport_07.png" alt=""> <p>
+<pre class="codeoutput error">Error using matlab.internal.math.interp2
+Interpolation requires at least two sample points for each grid dimension.
+
+Error in interp1 (line 185)
+        VqLite = matlab.internal.math.interp2(Xext,V,method,method,...
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in visDiff (line 9)
+  meas.orient = interp1(meas.t(I), meas.orient(:, I)', xhat.t, 'spline', 'extrap')';
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in labreport (line 177)
+visDiff(xhat3, meas3);
+^^^^^^^^^^^^^^^^^^^^^</pre>
+<p>
 <b><i>Shortly describe your observations:</i></b>
 </p>
 <div>
@@ -430,27 +442,28 @@ visDiff(xhat3, meas3);
 <span class="comment">% measurements from the accelerometer and Ra is the measurement noise </span>
 <span class="comment">% covariance matrix.</span>
 
+<span class="comment">% Measurement function for specific force from IMU</span>
+<span class="comment">% yB_a = T_SI * (a_inert - g)</span>
+<span class="comment">% If the accelerometer is assumed stationary, ie no interital acceleration,</span>
+<span class="comment">% then a_inert = [0 0 0]'. This gives </span>
+<span class="comment">% yB_a = T_SI * (- g)</span>
+<span class="comment">% where -g = -[0 0 -9.81]' for the ENU frame.</span>
+<span class="comment">% I.e. g0 = [0 0 9.81] for the ENU frame.</span>
+
 hx = Qq(x).'*g0;    <span class="comment">% measurment function (3x1)</span>
 [dQqdq0, dQqdq1, dQqdq2, dQqdq3] = dQqdq(x);   <span class="comment">% three dim tensor</span>
 
-<span class="comment">% Jacobian</span>
+<span class="comment">% Jacobian of measurement function (4x1)</span>
 H = [dQqdq0(3,:).' dQqdq1(3,:).' dQqdq2(3,:).' dQqdq3(3,:).']*(g0(3));
-<span class="comment">%H = [dQqdq0(:,3) dQqdq1(:,3) dQqdq2(:,3) dQqdq3(:,3)]*(-g0(3));</span>
-
-<span class="comment">% q0 = x(1); q1 = x(2); q2 = x(3); q3 = x(4);</span>
-<span class="comment">% g = 9.82;</span>
-<span class="comment">% H = -2*g*[ q2  q3  q0  q1;</span>
-<span class="comment">%           -q1 -q0  q3  q2;</span>
-<span class="comment">%            q0 -q1 -q2  q3 ];</span>
 
 <span class="comment">% EKF</span>
 S = Ra + H*P*H.';
-K = P*H.'*inv(S);
-eps = yacc - hx;
+K = P*H.'*inv(S);   <span class="comment">% Kalman gain</span>
+eps = yacc - hx;    <span class="comment">% measurement residual</span>
 
 <span class="comment">% MU</span>
-x = x + K*eps;
-P = P - K*H*P;
+x = x + K*eps;                  <span class="comment">% update state estimate</span>
+P = P - K*H*P;                  <span class="comment">% update covariance estimate</span>
 [x, P] = mu_normalizeQ(x, P);   <span class="comment">% normalization</span>
 
 <span class="keyword">end</span>
@@ -479,7 +492,7 @@ P = P - K*H*P;
 <pre class="codeinput">figure
 visDiff(xhat4, meas4);
 </pre>
-<img vspace="5" hspace="5" src="labreport_08.png" alt=""> <p>
+<p>
 <i><b>Shortly describe your observations:</b></i>
 </p>
 <div>
@@ -539,7 +552,7 @@ visDiff(xhat4, meas4);
 <pre class="codeinput">figure
 visDiff(xhat5, meas5);
 </pre>
-<img vspace="5" hspace="5" src="labreport_09.png" alt=""> <p>
+<p>
 <i><b>Shortly describe your observations:</b></i>
 </p>
 <div>
@@ -608,7 +621,7 @@ P = P - K*H*P;
 <pre class="codeinput">figure
 visDiff(xhat6, meas6);
 </pre>
-<img vspace="5" hspace="5" src="labreport_10.png" alt=""> <p>
+<p>
 <i><b>Shortly describe your observations:</b></i>
 </p>
 <div>
@@ -689,7 +702,7 @@ visDiff(xhat6, meas6);
 <pre class="codeinput">figure
 visDiff(xhat7, meas7);
 </pre>
-<img vspace="5" hspace="5" src="labreport_11.png" alt=""> <p>
+<p>
 <i><b>Shortly describe your observations:</b></i>
 </p>
 <div>
@@ -724,7 +737,7 @@ visDiff(xhat7, meas7);
 figure
 visDiff(xhat8, meas8);
 </pre>
-<img vspace="5" hspace="5" src="labreport_12.png" alt=""> <p>
+<p>
 <i><b>Shortly describe your observations:</b></i>
 </p>
 <div>
@@ -753,6 +766,10 @@ visDiff(xhat8, meas8);
 
 <span class="comment">% When sliding the phone the z-direction stays good but the pitch and roll</span>
 <span class="comment">% gets alot of disturbances. The yew is not working very good.</span>
+
+<span class="comment">% When increasing the process noise with the tuning param to about q = 1000</span>
+<span class="comment">% the orientation gets pretty good but still has no clue on the direction</span>
+<span class="comment">% of the movment.</span>
 </pre>
 <h2 id="37">9. If you are interested and have time</h2>
 <p>
@@ -888,7 +905,7 @@ visDiff(xhat8, meas8);
     accBoundHigh = calAcc.m(3)+0.5;
     <span class="keyword">if</span> ~any(isnan(acc)) &amp;&amp; <span class="keyword">...</span><span class="comment">           % Acc measurements are available.</span>
             (accBoundLow &lt; norm(acc)) &amp;&amp;  (norm(acc) &lt; accBoundHigh) 
-        [x, P] = mu_g(x,P,acc-[calAcc.m(1:2);0],calAcc.R,[0;0;calAcc.m(3)]);
+        [x, P] = mu_g(x,P,acc-[calAcc.m(1:2)],calAcc.R,[0;0;calAcc.m(3)]);
         ownView.setAccDist(0);
     <span class="keyword">else</span>
         ownView.setAccDist(1);
@@ -942,7 +959,7 @@ visDiff(xhat8, meas8);
 </pre>
 <p class="footer">
 <br>
-<a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2023b</a>
+<a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2024b</a>
 <br>
 </p>
 </div>
@@ -991,8 +1008,8 @@ end
 % *Shortly describe your observations?*
 
 if ~inpublish  % Don't recollect data during publish
-  %[xhat2, meas2] = filterTemplate();
-  %save DATAFILE -append xhat2 meas2
+  [xhat2, meas2] = filterTemplate();
+  save DATAFILE -append xhat2 meas2
 end
 %%
 
@@ -1370,6 +1387,10 @@ visDiff(xhat8, meas8);
 
 % When sliding the phone the z-direction stays good but the pitch and roll 
 % gets alot of disturbances. The yew is not working very good.
+
+% When increasing the process noise with the tuning param to about q = 1000
+% the orientation gets pretty good but still has no clue on the direction
+% of the movment.
 
 %% 9. If you are interested and have time
 % _No need to report back if you did this, but feel free if you did._

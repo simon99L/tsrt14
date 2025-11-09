@@ -41,8 +41,8 @@ end
 % *Shortly describe your observations?*
 
 if ~inpublish  % Don't recollect data during publish
-  %[xhat2, meas2] = filterTemplate();
-  %save DATAFILE -append xhat2 meas2
+  [xhat2, meas2] = filterTemplate();
+  save DATAFILE -append xhat2 meas2
 end
 %%
 
